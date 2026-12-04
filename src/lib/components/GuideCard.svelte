@@ -73,7 +73,7 @@
 	const hwTemp = $derived(HW_TEMPS[hwStepIndex]);
 
 	const effectiveLoading = $derived(item.eagerPriority ? 'eager' : 'lazy');
-	const effectivePriority = $derived(item.eagerPriority ? 'high' : fetchPriority);
+	const effectivePriority = $derived(fetchPriority);
 </script>
 
 <article
@@ -81,7 +81,7 @@
 	class="flex h-full flex-col overflow-hidden rounded-2xl border transition-shadow hover:shadow-md"
 	style="background-color: var(--bg-card-surface); border-color: {isBathTone
 		? 'var(--border-bath)'
-		: 'var(--border-hinoki)'};"
+		: 'var(--border-hinoki)'}; box-shadow: var(--shadow-card);"
 >
 	<!-- 4:3 Photo Stage -->
 	<button
@@ -118,7 +118,7 @@
 
 		<span
 			class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold backdrop-blur-xs transition-opacity"
-			style="background-color: color-mix(in srgb, var(--bg-card-surface) 90%, transparent); border-color: var(--border-hinoki-strong); color: var(--text-sumi-bamboo);"
+			style="background-color: color-mix(in oklab, var(--bg-card-surface) 90%, transparent); border-color: var(--border-hinoki-strong); color: var(--text-sumi-bamboo);"
 		>
 			<Expand class="size-3.5" aria-hidden="true" />
 			<span>{i18n.t('action_enlarge_photo')}</span>

@@ -1,5 +1,6 @@
 import type { Picture } from '@sveltejs/enhanced-img';
 
+import heroCover from '#lib/assets/hero-cover.webp?enhanced';
 import g1 from '#lib/assets/guide/1.webp?enhanced';
 import g2 from '#lib/assets/guide/2.webp?enhanced';
 import g3 from '#lib/assets/guide/3.webp?enhanced';
@@ -100,6 +101,8 @@ export const RESIDENCE_PICTURES: Readonly<Record<ResidencePhotoId, Picture>> = {
 	garden: rGarden,
 	veranda: rVeranda
 };
+
+export const HERO_COVER_PICTURE: Picture = heroCover;
 
 export function getGuidePicture(photoIndex: number): Picture | undefined {
 	return GUIDE_PICTURES[photoIndex];

@@ -105,7 +105,7 @@
 							/>
 							<span
 								class="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold"
-								style="background-color: color-mix(in srgb, var(--bg-card-surface) 92%, transparent); border-color: var(--border-hinoki-strong); color: var(--text-sumi-bamboo);"
+								style="background-color: color-mix(in oklab, var(--bg-card-surface) 92%, transparent); border-color: var(--border-hinoki-strong); color: var(--text-sumi-bamboo);"
 							>
 								<Expand class="size-3" aria-hidden="true" />
 								<span>{i18n.t('action_enlarge_photo')}</span>

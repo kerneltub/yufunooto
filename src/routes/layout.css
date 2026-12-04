@@ -63,6 +63,16 @@
 	--color-error-content: oklch(19.5% 0.016 48);
 }
 
+:root {
+	--in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+	:root {
+		--in-oklab: in oklab;
+	}
+}
+
 :root,
 [data-theme='yufu-peach-light'] {
 	--font-editorial: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif;
@@ -92,13 +102,20 @@
 	--status-success-bg: #edf3e8;
 	--status-success-ink: #3f5832;
 	--border-hinoki: rgba(72, 48, 32, 0.13);
-	--border-hinoki-strong: rgba(72, 48, 32, 0.26);
+	--border-hinoki-strong: rgba(72, 48, 32, 0.24);
 	--border-bath: rgba(78, 101, 107, 0.28);
 	--border-danger: rgba(163, 55, 43, 0.28);
 	--hover-warm: rgba(200, 109, 81, 0.08);
 	--scrollbar-thumb: #7f6657;
 	--scrollbar-thumb-hover: #644e41;
 	--scrollbar-track: #f1e4d9;
+	--shadow-hero:
+		0 1px 2px rgba(42, 31, 24, 0.05), 0 12px 32px -12px rgba(72, 46, 30, 0.16),
+		0 24px 48px -24px rgba(56, 36, 24, 0.12);
+	--shadow-hero-input: 0 1px 2px rgba(42, 31, 24, 0.04), 0 6px 18px -10px rgba(72, 46, 30, 0.14);
+	--shadow-card: 0 1px 2px rgba(42, 31, 24, 0.04), 0 4px 14px -8px rgba(72, 46, 30, 0.08);
+	--shadow-card-hover: 0 2px 6px rgba(42, 31, 24, 0.06), 0 12px 26px -12px rgba(72, 46, 30, 0.14);
+	--shadow-cta-primary: 0 1px 2px rgba(74, 32, 18, 0.18), 0 8px 18px -8px rgba(184, 91, 63, 0.45);
 }
 
 [data-theme='yufu-peach-dark'] {
@@ -130,6 +147,13 @@
 	--scrollbar-thumb: #a79282;
 	--scrollbar-thumb-hover: #c2ae9f;
 	--scrollbar-track: #241d1a;
+	--shadow-hero:
+		0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 40px -16px rgba(0, 0, 0, 0.62),
+		inset 0 1px 0 rgba(255, 240, 230, 0.05);
+	--shadow-hero-input: 0 2px 10px -4px rgba(0, 0, 0, 0.48);
+	--shadow-card: 0 1px 3px rgba(0, 0, 0, 0.28), 0 8px 20px -14px rgba(0, 0, 0, 0.45);
+	--shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.38), 0 16px 30px -14px rgba(0, 0, 0, 0.58);
+	--shadow-cta-primary: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 20px -8px rgba(224, 140, 112, 0.35);
 }
 
 /* Base typography & canvas */
@@ -288,11 +312,190 @@ dialog::backdrop {
 .yufu-surface {
 	background-color: var(--bg-card-surface);
 	border: 1px solid var(--border-hinoki);
+	box-shadow: var(--shadow-card);
 }
 
 .yufu-surface-bath {
 	background-color: var(--bg-card-surface);
 	border: 1px solid var(--border-bath);
+	box-shadow: var(--shadow-card);
+}
+
+/* Editorial Facility Hero Cover Pavilion */
+.hero-pavilion {
+	background-color: var(--bg-hero-wood);
+	border: 1px solid var(--border-hinoki-strong);
+	box-shadow: var(--shadow-hero);
+}
+
+.hero-cover-stage {
+	isolation: isolate;
+	background-color: #261e1a;
+}
+
+.hero-cover-image {
+	transition:
+		filter 260ms ease,
+		transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='yufu-peach-dark'] .hero-cover-image {
+	filter: brightness(0.88) contrast(1.03) saturate(0.95);
+}
+
+.hero-cover-scrim {
+	background:
+		linear-gradient(
+			to top var(--in-oklab),
+			rgba(22, 15, 12, 0.89) 0%,
+			rgba(25, 17, 13, 0.68) 32%,
+			rgba(26, 18, 14, 0.34) 52%,
+			rgba(24, 17, 13, 0.03) 76%,
+			rgba(24, 17, 13, 0.24) 100%
+		),
+		radial-gradient(
+			ellipse 88% 72% at 14% 92%,
+			rgba(20, 14, 11, 0.58) 0%,
+			rgba(20, 14, 11, 0.22) 54%,
+			transparent 82%
+		);
+}
+
+[data-theme='yufu-peach-dark'] .hero-cover-scrim {
+	background:
+		linear-gradient(
+			to top var(--in-oklab),
+			rgba(18, 13, 11, 0.92) 0%,
+			rgba(22, 16, 13, 0.68) 32%,
+			rgba(24, 18, 14, 0.2) 58%,
+			rgba(20, 15, 12, 0.08) 80%,
+			rgba(18, 13, 11, 0.34) 100%
+		),
+		radial-gradient(
+			ellipse 85% 68% at 14% 92%,
+			rgba(16, 11, 9, 0.62) 0%,
+			rgba(16, 11, 9, 0.24) 54%,
+			transparent 82%
+		);
+}
+
+.hero-glass-pill {
+	background-color: rgba(28, 20, 16, 0.56);
+	border: 1px solid rgba(255, 250, 245, 0.24);
+	color: #fffaf5;
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	box-shadow: 0 4px 16px -6px rgba(14, 9, 6, 0.45);
+}
+
+.hero-glass-pill-btn {
+	transition:
+		background-color 180ms ease,
+		border-color 180ms ease,
+		transform 180ms ease;
+}
+
+.hero-glass-pill-btn:hover {
+	background-color: rgba(38, 27, 22, 0.76);
+	border-color: rgba(255, 250, 245, 0.42);
+	transform: translateY(-1px);
+}
+
+.hero-glass-pill-btn:focus-visible {
+	outline: 2px solid #f7d6c6;
+	outline-offset: 2px;
+}
+
+.hero-search-input {
+	box-shadow: var(--shadow-hero-input);
+	transition:
+		border-color 160ms ease,
+		box-shadow 160ms ease;
+}
+
+.hero-search-input:focus {
+	border-color: var(--accent-peach-vivid);
+	box-shadow:
+		0 0 0 3px color-mix(in oklab, var(--accent-peach-vivid) 22%, transparent),
+		var(--shadow-hero-input);
+}
+
+.yufu-btn-primary {
+	background-color: var(--accent-peach-vivid);
+	color: #fffdfb;
+	box-shadow: var(--shadow-cta-primary);
+	transition:
+		filter 160ms ease,
+		transform 160ms ease,
+		box-shadow 160ms ease;
+}
+
+.yufu-btn-primary:hover {
+	filter: brightness(1.04);
+	transform: translateY(-1px);
+}
+
+.yufu-btn-soft {
+	background-color: var(--bg-bamboo-tint);
+	border-color: var(--border-hinoki-strong);
+	color: var(--text-sumi-bamboo);
+	transition:
+		background-color 160ms ease,
+		border-color 160ms ease,
+		transform 160ms ease;
+}
+
+.yufu-btn-soft:hover {
+	background-color: var(--bg-cedar-pill);
+	transform: translateY(-1px);
+}
+
+.yufu-btn-bath {
+	background-color: var(--bg-bath-tint);
+	border-color: var(--border-bath);
+	color: var(--accent-bath-mineral);
+	transition:
+		filter 160ms ease,
+		transform 160ms ease;
+}
+
+.yufu-btn-bath:hover {
+	filter: brightness(0.97);
+	transform: translateY(-1px);
+}
+
+[data-theme='yufu-peach-dark'] .yufu-btn-bath:hover {
+	filter: brightness(1.12);
+}
+
+.yufu-chip {
+	transition:
+		background-color 150ms ease,
+		border-color 150ms ease,
+		color 150ms ease,
+		transform 150ms ease;
+}
+
+.yufu-chip:hover {
+	border-color: var(--accent-peach-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-cover-image,
+	.hero-glass-pill-btn,
+	.yufu-btn-primary,
+	.yufu-btn-soft,
+	.yufu-btn-bath,
+	.yufu-chip {
+		transition: none;
+	}
+
+	.hero-glass-pill-btn:hover,
+	.yufu-btn-primary:hover,
+	.yufu-btn-soft:hover,
+	.yufu-btn-bath:hover {
+		transform: none;
+	}
 }
 
 /* Anchor scroll offset below sticky top bar */

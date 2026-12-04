@@ -11,6 +11,14 @@ test.describe('Yufu no Oto Digital Check-In Guide E2E', () => {
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'yufu-peach-light');
 		await expect(page.locator('h1')).toContainText('Welcome to Yufu no Oto');
 
+		const heroCoverImg = page.locator('#section-hero picture img').first();
+		await expect(heroCoverImg).toBeVisible();
+		await expect(heroCoverImg).toHaveAttribute('fetchpriority', 'high');
+		const heroNaturalWidth = await heroCoverImg.evaluate(
+			(el) => (el as HTMLImageElement).naturalWidth
+		);
+		expect(heroNaturalWidth).toBeGreaterThan(600);
+
 		const themeBtn = page.getByRole('button', { name: /evening dark mode/i });
 		await themeBtn.click();
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'yufu-peach-dark');

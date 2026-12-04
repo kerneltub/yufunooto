@@ -110,7 +110,7 @@
 							sizes="(min-width: 1024px) 440px, (min-width: 640px) 48vw, 86vw"
 							loading={isLcp ? 'eager' : 'lazy'}
 							decoding={isLcp ? 'sync' : 'async'}
-							fetchpriority={isLcp ? 'high' : 'low'}
+							fetchpriority={isLcp ? undefined : 'low'}
 							class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
 						/>
 					{:else}
@@ -125,7 +125,7 @@
 					{/if}
 					<span
 						class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold backdrop-blur-xs"
-						style="background-color: color-mix(in srgb, var(--bg-card-surface) 90%, transparent); border-color: var(--border-hinoki-strong); color: var(--text-sumi-bamboo);"
+						style="background-color: color-mix(in oklab, var(--bg-card-surface) 90%, transparent); border-color: var(--border-hinoki-strong); color: var(--text-sumi-bamboo);"
 					>
 						<Expand class="size-3.5" aria-hidden="true" />
 						<span>{i18n.t('action_enlarge_photo')}</span>

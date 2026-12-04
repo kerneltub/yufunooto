@@ -62,7 +62,7 @@
 <!-- Sticky Full-Width Top Navigation Bar -->
 <header
 	class="sticky top-0 z-40 border-b backdrop-blur-md"
-	style="background-color: color-mix(in srgb, var(--bg-hinoki-canvas) 92%, transparent); border-color: var(--border-hinoki);"
+	style="background-color: color-mix(in oklab, var(--bg-hinoki-canvas) 92%, transparent); border-color: var(--border-hinoki);"
 >
 	<div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6">
 		<!-- Left: Desktop Sidebar Toggle + Brand Wordmark -->
@@ -220,7 +220,7 @@
 <nav
 	aria-label="Mobile quick actions"
 	class="fixed right-0 bottom-0 left-0 z-40 border-t backdrop-blur-md md:hidden"
-	style="background-color: color-mix(in srgb, var(--bg-card-surface) 95%, transparent); border-color: var(--border-hinoki-strong); padding-bottom: max(0.45rem, env(safe-area-inset-bottom));"
+	style="background-color: color-mix(in oklab, var(--bg-card-surface) 95%, transparent); border-color: var(--border-hinoki-strong); padding-bottom: max(0.45rem, env(safe-area-inset-bottom));"
 >
 	<div class="mx-auto grid max-w-md grid-cols-5 gap-1 px-2 pt-1.5">
 		<button

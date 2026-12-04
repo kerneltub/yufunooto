@@ -118,6 +118,7 @@ describe('Yufu no Oto Master Prompt Compliance', () => {
 				fs.existsSync(path.join(ROOT, 'src', 'lib', 'assets', 'residence', `${photo.id}.webp`))
 			).toBe(true);
 		}
+		expect(fs.existsSync(path.join(ROOT, 'src', 'lib', 'assets', 'hero-cover.webp'))).toBe(true);
 		expect(fs.existsSync(path.join(ROOT, 'static', 'images', 'og-hero.jpg'))).toBe(true);
 	});
 

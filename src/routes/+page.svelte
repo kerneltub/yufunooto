@@ -13,6 +13,7 @@
 		ExternalLink,
 		Footprints,
 		IdCard,
+		Images,
 		KeyRound,
 		LayoutGrid,
 		MapPin,
@@ -38,6 +39,7 @@
 		YUFUIN_DESTINATIONS,
 		type GuideItem
 	} from '#lib/data.js';
+	import { HERO_COVER_PICTURE } from '#lib/guide-images.js';
 	import { i18n } from '#lib/i18n.svelte.ts';
 	import { uiBus } from '#lib/ui-bus.svelte.ts';
 	import AccordionModule from '#lib/components/AccordionModule.svelte';
@@ -525,199 +527,239 @@
 {/snippet}
 
 <div class="space-y-8">
-	<!-- HERO SECTION: Sunlit Peachy Welcome, Instant Search, 9 Topic Chips & Address CTAs -->
+	<!-- HERO SECTION: Architectural Facility Cover, Instant Search, 9 Topic Chips & Address CTAs -->
 	<section
 		id="section-hero"
 		tabindex="-1"
-		class="scroll-section relative overflow-hidden rounded-3xl border p-5 sm:p-8"
-		style="background-color: var(--bg-hero-wood); border-color: var(--border-hinoki-strong);"
+		class="scroll-section hero-pavilion overflow-hidden rounded-3xl"
 	>
-		<!-- Delicate Geometric Kumiko Lattice Line Art -->
-		<svg
-			aria-hidden="true"
-			class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]"
+		<!-- Upper Tier: Full-Bleed Sunlit Facility Cover -->
+		<div
+			class="hero-cover-stage relative flex min-h-[320px] flex-col justify-between overflow-hidden p-5 sm:min-h-[368px] sm:p-8 lg:min-h-[404px]"
 		>
-			<defs>
-				<pattern id="hero-kumiko" width="56" height="56" patternUnits="userSpaceOnUse">
-					<path
-						d="M0 28 H56 M28 0 V56 M0 0 L56 56 M56 0 L0 56"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="0.9"
-					/>
-				</pattern>
-			</defs>
-			<rect width="100%" height="100%" fill="url(#hero-kumiko)" />
-		</svg>
+			<enhanced:img
+				src={HERO_COVER_PICTURE}
+				alt={i18n.t('meta_og_alt')}
+				sizes="(min-width: 1280px) 980px, (min-width: 1024px) 72vw, 96vw"
+				loading="eager"
+				decoding="sync"
+				fetchpriority="high"
+				class="hero-cover-image pointer-events-none absolute inset-0 h-full w-full object-cover object-[58%_54%]"
+			/>
+			<div aria-hidden="true" class="hero-cover-scrim pointer-events-none absolute inset-0"></div>
+			<div
+				aria-hidden="true"
+				class="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/25"
+			></div>
 
-		<div class="relative space-y-6">
-			<!-- Editorial Greeting -->
-			<div class="max-w-3xl space-y-2">
-				<p
-					class="text-[11px] font-semibold tracking-[0.16em] uppercase"
-					style="color: var(--accent-peach);"
+			<!-- Cover Top Bar: Uncluttered Right-Aligned Gallery Access Pill -->
+			<div class="relative z-10 flex items-center justify-end">
+				<button
+					type="button"
+					onclick={() => uiBus.openGallery()}
+					aria-haspopup="dialog"
+					class="hero-glass-pill hero-glass-pill-btn inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
 				>
-					{i18n.t('hero_eyebrow')}
+					<Images class="size-3.5 shrink-0" style="color: #f3b59d;" aria-hidden="true" />
+					<span>{i18n.t('nav_residence_gallery')}</span>
+				</button>
+			</div>
+
+			<!-- Cover Bottom Editorial Title Block -->
+			<div class="relative z-10 max-w-2xl space-y-2.5 pt-24 sm:pt-28 lg:pt-36">
+				<p
+					class="inline-flex items-start gap-2 text-[10px] leading-snug font-semibold tracking-[0.16em] uppercase sm:items-center sm:text-[11px]"
+					style="color: #f6c2ab; text-shadow: 0 1px 10px rgba(18, 12, 9, 0.65);"
+				>
+					<span
+						aria-hidden="true"
+						class="mt-[0.55em] inline-block h-px w-5 shrink-0 sm:mt-0"
+						style="background-color: rgba(246, 194, 171, 0.85);"
+					></span>
+					<span>{i18n.t('hero_eyebrow')}</span>
 				</p>
 				<h1
-					class="font-editorial text-3xl font-semibold tracking-tight sm:text-4xl"
-					style="color: var(--text-sumi-bamboo);"
+					class="font-editorial text-3xl leading-[1.12] font-semibold tracking-tight text-[#fffdfb] sm:text-4xl lg:text-[2.65rem]"
+					style="text-shadow: 0 2px 20px rgba(18, 12, 9, 0.5);"
 				>
 					{i18n.t('hero_title')}
 				</h1>
-				<p class="text-sm leading-relaxed sm:text-base" style="color: var(--text-cedar-muted);">
+				<p
+					class="text-sm leading-relaxed text-[#faf2ea]/95 sm:text-base"
+					style="text-shadow: 0 1px 14px rgba(18, 12, 9, 0.48);"
+				>
 					{i18n.t('hero_subtitle')}
 				</p>
 			</div>
+		</div>
 
-			<!-- Integrated Instant Search & 9 Topic Filter Chips -->
-			<div class="space-y-3">
-				<div class="relative">
-					<label class="sr-only" for="guide-search-input">{i18n.t('hero_search_label')}</label>
-					<Search
-						class="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2"
-						style="color: var(--accent-peach);"
-						aria-hidden="true"
-					/>
-					<input
-						id="guide-search-input"
-						type="search"
-						bind:value={uiBus.searchQuery}
-						placeholder={i18n.t('hero_search_placeholder')}
-						class="min-h-[48px] w-full rounded-2xl border py-3 pr-12 pl-11 text-sm shadow-xs sm:text-base"
-						style="background-color: var(--bg-card-surface); border-color: var(--border-hinoki-strong); color: var(--text-sumi-bamboo);"
-					/>
-					{#if uiBus.searchQuery.length > 0}
-						<button
-							type="button"
-							onclick={() => (uiBus.searchQuery = '')}
-							aria-label={i18n.t('hero_search_clear')}
-							class="absolute top-1/2 right-2.5 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-xl"
-							style="background-color: var(--bg-bamboo-tint); color: var(--text-sumi-bamboo);"
-						>
-							<X class="size-4" aria-hidden="true" />
-						</button>
-					{/if}
-				</div>
-
-				<!-- 9 Lucide-Icon Topic Filter Chips -->
-				<div
-					class="warm-scroll flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
-					role="group"
-					aria-label={i18n.t('hero_search_label')}
-				>
-					{#each TOPIC_FILTERS as topic (topic.id)}
-						{@const selected = uiBus.activeTopic === topic.id}
-						{@const isBathChip = topic.id === 'bath'}
-						<button
-							type="button"
-							onclick={() => (uiBus.activeTopic = topic.id)}
-							aria-pressed={selected}
-							class="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors"
-							style={selected
-								? isBathChip
-									? 'background-color: var(--accent-bath-mineral); border-color: transparent; color: #fffdfb;'
-									: 'background-color: var(--accent-peach-vivid); border-color: transparent; color: #fffdfb;'
-								: 'background-color: var(--bg-card-surface); border-color: var(--border-hinoki); color: var(--text-sumi-bamboo);'}
-						>
-							{@render filterIcon(topic.iconName)}
-							<span>{i18n.t(topic.labelKey)}</span>
-						</button>
-					{/each}
-				</div>
-			</div>
-
-			<!-- Address Card & Shortened Primary CTAs -->
-			<div
-				class="rounded-2xl border p-4 sm:p-5"
-				style="background-color: var(--bg-card-surface); border-color: var(--border-hinoki);"
+		<!-- Lower Tier: Integrated Washi & Hinoki Search, Filter & Address Deck -->
+		<div
+			class="relative border-t p-5 sm:p-7"
+			style="background-color: var(--bg-hero-wood); border-color: var(--border-hinoki-strong);"
+		>
+			<!-- Delicate Geometric Kumiko Lattice Line Art -->
+			<svg
+				aria-hidden="true"
+				class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.055]"
 			>
-				<div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-					<div class="space-y-1">
-						<div
-							class="text-[11px] font-semibold tracking-[0.12em] uppercase"
+				<defs>
+					<pattern id="hero-kumiko" width="56" height="56" patternUnits="userSpaceOnUse">
+						<path
+							d="M0 28 H56 M28 0 V56 M0 0 L56 56 M56 0 L0 56"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="0.9"
+						/>
+					</pattern>
+				</defs>
+				<rect width="100%" height="100%" fill="url(#hero-kumiko)" />
+			</svg>
+
+			<div class="relative space-y-5">
+				<!-- Integrated Instant Search & 9 Topic Filter Chips -->
+				<div class="space-y-3">
+					<div class="relative">
+						<label class="sr-only" for="guide-search-input">{i18n.t('hero_search_label')}</label>
+						<Search
+							class="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2"
 							style="color: var(--accent-peach);"
-						>
-							{i18n.t('hero_address_label')}
-						</div>
-						<p class="text-sm font-semibold sm:text-base" style="color: var(--text-sumi-bamboo);">
-							{i18n.t('hero_address_en')}
-						</p>
-						<div class="flex flex-wrap items-center gap-2">
-							<p class="text-xs sm:text-sm" style="color: var(--text-cedar-muted);">
-								{i18n.t('hero_address_ja')}
-							</p>
+							aria-hidden="true"
+						/>
+						<input
+							id="guide-search-input"
+							type="search"
+							bind:value={uiBus.searchQuery}
+							placeholder={i18n.t('hero_search_placeholder')}
+							class="hero-search-input min-h-[48px] w-full rounded-2xl border py-3 pr-12 pl-11 text-sm sm:text-base"
+							style="background-color: var(--bg-card-surface); border-color: var(--border-hinoki-strong); color: var(--text-sumi-bamboo);"
+						/>
+						{#if uiBus.searchQuery.length > 0}
 							<button
 								type="button"
-								onclick={copyJapaneseAddress}
-								class="inline-flex min-h-[30px] items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors"
-								style={copiedAddress
-									? 'background-color: var(--status-success-bg); border-color: transparent; color: var(--status-success-ink);'
-									: 'background-color: var(--bg-bamboo-tint); border-color: var(--border-hinoki); color: var(--accent-peach);'}
+								onclick={() => (uiBus.searchQuery = '')}
+								aria-label={i18n.t('hero_search_clear')}
+								class="absolute top-1/2 right-2.5 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-xl"
+								style="background-color: var(--bg-bamboo-tint); color: var(--text-sumi-bamboo);"
 							>
-								{#if copiedAddress}
-									<Check class="size-3" aria-hidden="true" />
-									<span>{i18n.t('action_copied')}</span>
-								{:else}
-									<Copy class="size-3" aria-hidden="true" />
-									<span>{i18n.t('hero_copy_ja_address')}</span>
-								{/if}
+								<X class="size-4" aria-hidden="true" />
+							</button>
+						{/if}
+					</div>
+
+					<!-- 9 Lucide-Icon Topic Filter Chips -->
+					<div
+						class="warm-scroll flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
+						role="group"
+						aria-label={i18n.t('hero_search_label')}
+					>
+						{#each TOPIC_FILTERS as topic (topic.id)}
+							{@const selected = uiBus.activeTopic === topic.id}
+							{@const isBathChip = topic.id === 'bath'}
+							<button
+								type="button"
+								onclick={() => (uiBus.activeTopic = topic.id)}
+								aria-pressed={selected}
+								class="yufu-chip inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold"
+								style={selected
+									? isBathChip
+										? 'background-color: var(--accent-bath-mineral); border-color: transparent; color: #fffdfb;'
+										: 'background-color: var(--accent-peach-vivid); border-color: transparent; color: #fffdfb;'
+									: 'background-color: var(--bg-card-surface); border-color: var(--border-hinoki); color: var(--text-sumi-bamboo);'}
+							>
+								{@render filterIcon(topic.iconName)}
+								<span>{i18n.t(topic.labelKey)}</span>
+							</button>
+						{/each}
+					</div>
+				</div>
+
+				<!-- Address Card & Shortened Primary CTAs -->
+				<div class="yufu-surface rounded-2xl p-4 sm:p-5">
+					<div class="space-y-4">
+						<div class="space-y-1">
+							<div
+								class="text-[11px] font-semibold tracking-[0.12em] uppercase"
+								style="color: var(--accent-peach);"
+							>
+								{i18n.t('hero_address_label')}
+							</div>
+							<p class="text-sm font-semibold sm:text-base" style="color: var(--text-sumi-bamboo);">
+								{i18n.t('hero_address_en')}
+							</p>
+							<div class="flex flex-wrap items-center gap-2">
+								<p class="text-xs sm:text-sm" style="color: var(--text-cedar-muted);">
+									{i18n.t('hero_address_ja')}
+								</p>
+								<button
+									type="button"
+									onclick={copyJapaneseAddress}
+									class="inline-flex min-h-[30px] items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors"
+									style={copiedAddress
+										? 'background-color: var(--status-success-bg); border-color: transparent; color: var(--status-success-ink);'
+										: 'background-color: var(--bg-bamboo-tint); border-color: var(--border-hinoki); color: var(--accent-peach);'}
+								>
+									{#if copiedAddress}
+										<Check class="size-3" aria-hidden="true" />
+										<span>{i18n.t('action_copied')}</span>
+									{:else}
+										<Copy class="size-3" aria-hidden="true" />
+										<span>{i18n.t('hero_copy_ja_address')}</span>
+									{/if}
+								</button>
+							</div>
+						</div>
+
+						<!-- Concise Primary Action Buttons: House Map, Dedicated Parking Map, Bath Guide -->
+						<div class="flex flex-wrap items-center gap-2.5">
+							<!-- eslint-disable svelte/no-navigation-without-resolve -->
+							<a
+								href={buildPropertyNavigationUrl()}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="yufu-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+							>
+								<!-- eslint-enable svelte/no-navigation-without-resolve -->
+								<MapPin class="size-4" aria-hidden="true" />
+								<span>{i18n.t('hero_cta_maps')}</span>
+							</a>
+
+							<!-- eslint-disable svelte/no-navigation-without-resolve -->
+							<a
+								href={buildParkingNavigationUrl()}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="yufu-btn-soft inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold"
+							>
+								<!-- eslint-enable svelte/no-navigation-without-resolve -->
+								<Car class="size-4" style="color: var(--accent-peach);" aria-hidden="true" />
+								<span>{i18n.t('hero_cta_parking')}</span>
+							</a>
+
+							<button
+								type="button"
+								onclick={() => uiBus.jumpToSection('module-onsen')}
+								class="yufu-btn-bath inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold"
+							>
+								<Bath class="size-4" aria-hidden="true" />
+								<span>{i18n.t('hero_cta_bath')}</span>
 							</button>
 						</div>
 					</div>
 
-					<!-- Concise Primary Action Buttons: House Map, Dedicated Parking Map, Bath Guide -->
-					<div class="flex flex-wrap items-center gap-2.5">
-						<!-- eslint-disable svelte/no-navigation-without-resolve -->
-						<a
-							href={buildPropertyNavigationUrl()}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
-							style="background-color: var(--accent-peach-vivid); color: #fffdfb;"
-						>
-							<!-- eslint-enable svelte/no-navigation-without-resolve -->
-							<MapPin class="size-4" aria-hidden="true" />
-							<span>{i18n.t('hero_cta_maps')}</span>
-						</a>
-
-						<!-- eslint-disable svelte/no-navigation-without-resolve -->
-						<a
-							href={buildParkingNavigationUrl()}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors"
-							style="background-color: var(--bg-bamboo-tint); border-color: var(--border-hinoki-strong); color: var(--text-sumi-bamboo);"
-						>
-							<!-- eslint-enable svelte/no-navigation-without-resolve -->
-							<Car class="size-4" style="color: var(--accent-peach);" aria-hidden="true" />
-							<span>{i18n.t('hero_cta_parking')}</span>
-						</a>
-
-						<button
-							type="button"
-							onclick={() => uiBus.jumpToSection('module-onsen')}
-							class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors"
-							style="background-color: var(--bg-bath-tint); border-color: var(--border-bath); color: var(--accent-bath-mineral);"
-						>
-							<Bath class="size-4" aria-hidden="true" />
-							<span>{i18n.t('hero_cta_bath')}</span>
-						</button>
-					</div>
+					<!-- Channel-Dependent Check-In / Check-Out Note -->
+					<p
+						class="mt-4 flex items-start gap-2 border-t pt-3 text-xs leading-relaxed sm:text-sm"
+						style="border-color: var(--border-hinoki); color: var(--text-cedar-muted);"
+					>
+						<Clock
+							class="mt-0.5 size-4 shrink-0"
+							style="color: var(--accent-peach);"
+							aria-hidden="true"
+						/>
+						<span>{i18n.t('hero_checkin_note')}</span>
+					</p>
 				</div>
-
-				<!-- Channel-Dependent Check-In / Check-Out Note -->
-				<p
-					class="mt-4 flex items-start gap-2 border-t pt-3 text-xs leading-relaxed sm:text-sm"
-					style="border-color: var(--border-hinoki); color: var(--text-cedar-muted);"
-				>
-					<Clock
-						class="mt-0.5 size-4 shrink-0"
-						style="color: var(--accent-peach);"
-						aria-hidden="true"
-					/>
-					<span>{i18n.t('hero_checkin_note')}</span>
-				</p>
 			</div>
 		</div>
 	</section>
