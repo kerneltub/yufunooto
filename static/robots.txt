@@ -1,3 +1,30 @@
-# allow crawling everything by default
+# Private guest guide — de-indexed for search engines while allowing social link previews
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Linespider
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+User-agent: Applebot
+Allow: /images/
+
 User-agent: *
-Disallow:
+Allow: /images/
+Allow: /locales/
+Disallow: /

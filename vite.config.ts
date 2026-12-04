@@ -27,6 +27,12 @@ import { sveltekit } from '@sveltejs/kit/vite';
 
 export default defineConfig({
 	plugins: [
+		paraglideVitePlugin({
+			project: './project.inlang',
+			outdir: './src/lib/paraglide',
+			strategy: ['url', 'cookie', 'baseLocale'],
+			emitTsDeclarations: true
+		}),
 		svelteDevtools(),
 		mdsvex({
 			heading_ids: true,
@@ -38,7 +44,7 @@ export default defineConfig({
 				tabs(),
 				emoji(),
 				code_blocks(),
-				diagram(),
+				diagram({ engine: 'mermaid', theme: 'base' }),
 				embeds(),
 				figures(),
 				anchors(),
@@ -59,13 +65,12 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
-		}),
-
-		paraglideVitePlugin({
-			project: './project.inlang',
-			outdir: './src/lib/paraglide',
-			emitTsDeclarations: true
+			adapter: adapter({
+				routes: {
+					include: ['/*'],
+					exclude: ['/_app/immutable/*', '/images/*', '/css/*', '/js/*', '/locales/*']
+				}
+			})
 		})
 	],
 	test: {

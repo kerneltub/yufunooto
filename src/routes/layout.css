@@ -1,3 +1,312 @@
 @import 'tailwindcss';
+@plugin 'daisyui' {
+	themes:
+		yufu-peach-light --default,
+		yufu-peach-dark;
+}
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+/* Default Light Mode: Peachy Dreamy Sanctuary Ivory, Hinoki Wood & Terracotta Peach */
+@plugin 'daisyui/theme' {
+	name: 'yufu-peach-light';
+	default: true;
+	prefersdark: false;
+	color-scheme: 'light';
+	--color-base-100: oklch(97.2% 0.014 65.2); /* #FAF4EE Warm Peachy Ivory */
+	--color-base-200: oklch(93.8% 0.026 62.4); /* #F5E8DF Sunlit Peach Cream */
+	--color-base-300: oklch(89.4% 0.034 58.8); /* #ECD9CE Soft Peach Cedar */
+	--color-base-content: oklch(25.4% 0.024 48.2); /* #2A2320 Warm Sumi Espresso */
+	--color-primary: oklch(56.2% 0.125 42.4); /* #C86D51 Refined Terracotta Peach */
+	--color-primary-content: oklch(98.8% 0.006 65); /* #FFFDFB Warm Ivory White */
+	--color-secondary: oklch(54.1% 0.082 52.6); /* #8F5E48 Warm Peach Walnut */
+	--color-secondary-content: oklch(98.8% 0.006 65);
+	--color-accent: oklch(58.1% 0.052 55.5); /* #7E6558 Warm Muted Peach Walnut */
+	--color-accent-content: oklch(98.8% 0.006 65);
+	--color-neutral: oklch(32.2% 0.032 50.1); /* #3E2F27 Deep Roasted Cedar */
+	--color-neutral-content: oklch(97.2% 0.014 65.2);
+	--color-info: oklch(48.1% 0.032 205.5); /* #4E656B Mineral Stone Slate */
+	--color-info-content: oklch(98.8% 0.006 65);
+	--color-success: oklch(47.2% 0.068 128.4); /* #4F6B3F Soft Matcha Moss */
+	--color-success-content: oklch(98.8% 0.006 65);
+	--color-warning: oklch(54.2% 0.112 62.1); /* #9A5A1A Warm Lantern Amber */
+	--color-warning-content: oklch(98.8% 0.006 65);
+	--color-error: oklch(49.5% 0.145 28.1); /* #A3372B Traditional Enji Alert */
+	--color-error-content: oklch(98.8% 0.006 65);
+}
+
+/* Optional Evening Mode: Dim Subdued Peach Timber */
+@plugin 'daisyui/theme' {
+	name: 'yufu-peach-dark';
+	default: false;
+	prefersdark: false;
+	color-scheme: 'dark';
+	--color-base-100: oklch(21.15% 0.015 48.2); /* #1E1917 Warm Charcoal Peach */
+	--color-base-200: oklch(24.1% 0.018 50.4); /* #251E1A Deep Tatami Evening */
+	--color-base-300: oklch(29.9% 0.024 52.8); /* #332722 Warm Umber Peach Pill */
+	--color-base-content: oklch(95.8% 0.014 68.2); /* #F7F0EB Warm Lantern Peach */
+	--color-primary: oklch(72.5% 0.118 45.1); /* #E08C70 Soft Peach Terracotta Glow */
+	--color-primary-content: oklch(19.5% 0.016 48);
+	--color-secondary: oklch(80.4% 0.082 65.2); /* #E5BD94 Warm Evening Hinoki */
+	--color-secondary-content: oklch(19.5% 0.016 48);
+	--color-accent: oklch(74.8% 0.036 205.2); /* #9CB6BD Soft Mineral Mist */
+	--color-accent-content: oklch(19.5% 0.016 48);
+	--color-neutral: oklch(29.9% 0.024 52.8);
+	--color-neutral-content: oklch(95.8% 0.014 68.2);
+	--color-info: oklch(74.8% 0.036 205.2);
+	--color-info-content: oklch(19.5% 0.016 48);
+	--color-success: oklch(71.2% 0.072 126.4);
+	--color-success-content: oklch(19.5% 0.016 48);
+	--color-warning: oklch(78.6% 0.114 74.5);
+	--color-warning-content: oklch(19.5% 0.016 48);
+	--color-error: oklch(70.8% 0.136 26.8);
+	--color-error-content: oklch(19.5% 0.016 48);
+}
+
+:root,
+[data-theme='yufu-peach-light'] {
+	--font-editorial: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif;
+	--font-sans:
+		'DM Sans', 'Zen Kaku Gothic New', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC',
+		'Noto Sans TC', system-ui, -apple-system, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+	--bg-hinoki-canvas: #faf4ee;
+	--bg-card-surface: #fffdfb;
+	--bg-hero-wood: #f5e8df;
+	--bg-cedar-pill: #ecd9ce;
+	--bg-bamboo-tint: #f8ece4;
+	--bg-bath-tint: #eff3f4;
+	--text-sumi-bamboo: #2a2320;
+	--text-cedar-muted: #5d4a41;
+	--accent-peach: #b85b3f;
+	--accent-peach-vivid: #c86d51;
+	--accent-peach-soft: #d88167;
+	--accent-hinoki-wood: #8f5e48;
+	--accent-bath-mineral: #4e656b;
+	--accent-bath-mist: #d6e0e2;
+	--status-warning-bg: #fdf2e4;
+	--status-danger-bg: #fdeee9;
+	--status-danger-ink: #a3372b;
+	--status-warning-ink: #8a4f16;
+	--status-success-bg: #edf3e8;
+	--status-success-ink: #3f5832;
+	--border-hinoki: rgba(72, 48, 32, 0.13);
+	--border-hinoki-strong: rgba(72, 48, 32, 0.26);
+	--border-bath: rgba(78, 101, 107, 0.28);
+	--border-danger: rgba(163, 55, 43, 0.28);
+	--hover-warm: rgba(200, 109, 81, 0.08);
+	--scrollbar-thumb: #7f6657;
+	--scrollbar-thumb-hover: #644e41;
+	--scrollbar-track: #f1e4d9;
+}
+
+[data-theme='yufu-peach-dark'] {
+	--bg-hinoki-canvas: #1e1917;
+	--bg-card-surface: #27201d;
+	--bg-hero-wood: #241c19;
+	--bg-cedar-pill: #342823;
+	--bg-bamboo-tint: #382721;
+	--bg-bath-tint: #20282b;
+	--text-sumi-bamboo: #f7f0eb;
+	--text-cedar-muted: #c8b8ab;
+	--accent-peach: #e08c70;
+	--accent-peach-vivid: #e08c70;
+	--accent-peach-soft: #eba288;
+	--accent-hinoki-wood: #e5bd94;
+	--accent-bath-mineral: #9cb6bd;
+	--accent-bath-mist: #3b4b50;
+	--status-warning-bg: #302518;
+	--status-danger-bg: #361d1a;
+	--status-danger-ink: #ef9187;
+	--status-warning-ink: #e8b86d;
+	--status-success-bg: #222d1f;
+	--status-success-ink: #a5c991;
+	--border-hinoki: rgba(247, 240, 235, 0.13);
+	--border-hinoki-strong: rgba(247, 240, 235, 0.25);
+	--border-bath: rgba(156, 182, 189, 0.28);
+	--border-danger: rgba(232, 125, 115, 0.34);
+	--hover-warm: rgba(224, 140, 112, 0.11);
+	--scrollbar-thumb: #a79282;
+	--scrollbar-thumb-hover: #c2ae9f;
+	--scrollbar-track: #241d1a;
+}
+
+/* Base typography & canvas */
+html {
+	background-color: var(--bg-hinoki-canvas);
+	color: var(--text-sumi-bamboo);
+	font-family: var(--font-sans);
+	scrollbar-width: thin;
+	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+@media (prefers-contrast: more) {
+	:root,
+	[data-theme='yufu-peach-light'] {
+		--scrollbar-thumb: #2a2320;
+		--scrollbar-track: #fffdfb;
+	}
+
+	[data-theme='yufu-peach-dark'] {
+		--scrollbar-thumb: #ffffff;
+		--scrollbar-track: #141110;
+	}
+}
+
+/* WebKit fallback for browsers without scrollbar-color support */
+@supports not (scrollbar-color: auto) {
+	html,
+	.warm-scroll {
+		scrollbar-width: auto;
+	}
+
+	html::-webkit-scrollbar,
+	.warm-scroll::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+
+	html::-webkit-scrollbar-track,
+	.warm-scroll::-webkit-scrollbar-track {
+		background: var(--scrollbar-track);
+	}
+
+	html::-webkit-scrollbar-thumb,
+	.warm-scroll::-webkit-scrollbar-thumb {
+		background: var(--scrollbar-thumb);
+		border-radius: 999px;
+		border: 2px solid var(--scrollbar-track);
+	}
+
+	html::-webkit-scrollbar-thumb:hover,
+	.warm-scroll::-webkit-scrollbar-thumb:hover {
+		background: var(--scrollbar-thumb-hover);
+	}
+}
+
+body {
+	min-height: 100dvh;
+	background-color: var(--bg-hinoki-canvas);
+	color: var(--text-sumi-bamboo);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+.font-editorial {
+	font-family: var(--font-editorial);
+}
+
+.font-mono-tabular {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+}
+
+.warm-scroll {
+	scrollbar-width: thin;
+	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Disciplined interactive cursors & accessible focus rings */
+button:not(:disabled),
+a[href],
+select,
+summary,
+.interactive-surface {
+	cursor: pointer;
+}
+
+button:disabled {
+	cursor: not-allowed;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent-peach-vivid);
+	outline-offset: 2px;
+}
+
+[tabindex='-1']:focus {
+	outline: none;
+}
+
+[tabindex='-1']:focus-visible {
+	outline: 2px solid var(--accent-peach-vivid);
+	outline-offset: 4px;
+	border-radius: 0.75rem;
+}
+
+/* Native top-layer modal dialogs: prevent background scroll chaining */
+dialog:modal {
+	overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+	overflow: hidden;
+	overscroll-behavior: contain;
+	background: rgba(28, 21, 18, 0.62);
+	backdrop-filter: blur(4px);
+}
+
+/* Smooth CSS grid-row collapsible animation */
+.accordion-panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel[data-open='true'] {
+	grid-template-rows: 1fr;
+}
+
+.accordion-panel > .accordion-inner {
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.accordion-panel {
+		transition: none;
+	}
+}
+
+/* Warm-toned OpenStreetMap tiles for Leaflet static route map */
+.yufu-leaflet-map .leaflet-tile-pane {
+	filter: sepia(16%) saturate(88%) hue-rotate(-8deg) brightness(99%);
+}
+
+[data-theme='yufu-peach-dark'] .yufu-leaflet-map .leaflet-tile-pane {
+	filter: invert(90%) hue-rotate(188deg) sepia(18%) saturate(80%) brightness(88%) contrast(94%);
+}
+
+/* Subtle architectural editorial card elevation */
+.yufu-surface {
+	background-color: var(--bg-card-surface);
+	border: 1px solid var(--border-hinoki);
+}
+
+.yufu-surface-bath {
+	background-color: var(--bg-card-surface);
+	border: 1px solid var(--border-bath);
+}
+
+/* Anchor scroll offset below sticky top bar */
+.scroll-section {
+	scroll-margin-top: 5.5rem;
+}
+
+/* MDsveX prose compatibility */
+.prose-yufu {
+	color: var(--text-sumi-bamboo);
+}
+
+.prose-yufu a {
+	color: var(--accent-peach);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
